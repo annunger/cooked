@@ -1,4 +1,5 @@
 import closeIcon from "../assets/close-icon.svg";
+import { useRef, useEffect } from 'react'
 
 /**
  * Displays detailed information about recipe.
@@ -9,8 +10,30 @@ import closeIcon from "../assets/close-icon.svg";
 
 function RecipeDetail(props) {
 
+    const dialogRef = useRef(null) 
+
+    useEffect (() => {
+        const dialog = dialogRef.current
+
+        dialog.showModal()
+
+        return () => {
+            dialog.close()
+        }
+    }, [])
+
     return (
-        <div className="modal-overlay">
+        <dialog 
+            ref={dialogRef} 
+            className="modal-overlay"
+            aria-labelledby="recipe-detail-title"
+            onCancel={() => props.onClose()}
+            onClick={(event) => {
+                if (event.target === event.currentTarget) {
+                    props.onClose()
+                }}
+            }
+        >
             <article 
                 className="recipe-detail" 
                 style={{ 
@@ -20,7 +43,7 @@ function RecipeDetail(props) {
 
                 <div className="recipe-detail-info">
                     
-                    <h2 className="recipe-detail-title">{props.title}</h2>
+                    <h2 id="recipe-detail-title" className="recipe-detail-title">{props.title}</h2>
                     <p className="recipe-detail-time">{props.time} min</p>
 
                     <button type="button" aria-label="Zavřít detail receptu" className="close-recipe-detail" onClick={props.onClose}>
@@ -54,7 +77,7 @@ function RecipeDetail(props) {
                 </div>
 
         </article>
-    </div>
+    </dialog>
     )
 }
 
