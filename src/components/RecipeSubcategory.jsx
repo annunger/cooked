@@ -19,6 +19,8 @@ function RecipeSubcategory(props) {
                         key={recipe.id} 
                         {...recipe} 
                         onSelectRecipe={props.onSelectRecipe} 
+                        onFavouriteIds={props.onFavouriteIds}
+                        favouriteIds={props.favouriteIds}
                     />
             ))}
 

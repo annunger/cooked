@@ -7,11 +7,12 @@
 :root {
   --color-primary: #FFFFFF;
   --color-secondary: #000000;
+  --color-tertiary: #5d6e89;
   font-family: "Segoe UI", sans-serif;
   font-size: 16px;
 }
 
-h1, h2, h3 {
+h1, h2, h3, p {
   font-family: "Google Sans", sans-serif;
 }
 

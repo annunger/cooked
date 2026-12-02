@@ -15,10 +15,23 @@ function Header(props) {
                         <input type="search" id="search-input" placeholder="vyhledat recept"/>
                     </div>
                 </form>
-                <a href="" className="favourites" aria-label="Oblíbené recepty">
-                    <img src={heartOutline} className="favourites-icon heart-outline" alt="" />
-                    <img src={heartFilled} className="favourites-icon heart-filled" alt="" />
-                </a>
+                <button 
+                    type="button" 
+                    className="favourites" 
+                    aria-label="Zobrazit oblíbené recepty"
+                    onClick={() => props.onShowFavourites(!props.showFavourites)}
+                    >
+                        <img 
+                            src={heartOutline} 
+                            className="favourites-icon heart-outline" 
+                            hidden={props.showFavourites}
+                            alt="" />
+                        <img 
+                            src={heartFilled} 
+                            className="favourites-icon heart-filled" 
+                            hidden={!props.showFavourites}
+                            alt="" />
+                </button>
             </div>
 
             <nav className="categories-container" aria-label="Kategorie receptů">
@@ -27,12 +40,14 @@ function Header(props) {
                         <button 
                             type="button" 
                             className={
-                                props.selectedCategory === "Všechny recepty" 
+                                props.selectedCategory === "Všechny recepty" && !props.showFavourites
                                 ? "list-item-active"
                                 : "list-item" 
                             }
-                            onClick={() => props.onSelectedCategory("Všechny recepty")}
-                        >
+                            onClick={() => {
+                                props.onSelectedCategory("Všechny recepty")
+                                props.onShowFavourites(false)
+                            }}>
                             Všechny recepty
                         </button>
                     </li>
@@ -40,12 +55,14 @@ function Header(props) {
                         <button 
                             type="button" 
                             className={
-                                props.selectedCategory === "Snídaně"
+                                props.selectedCategory === "Snídaně" && !props.showFavourites
                                 ? "list-item-active"
                                 : "list-item"
                             }    
-                            onClick={() => props.onSelectedCategory("Snídaně")}
-                        >
+                            onClick={() => {
+                                props.onSelectedCategory("Snídaně")
+                                props.onShowFavourites(false)
+                            }}>
                             Snídaně
                         </button>
                     </li>
@@ -53,12 +70,14 @@ function Header(props) {
                         <button 
                             type="button" 
                             className={
-                                props.selectedCategory === "Svačiny"
+                                props.selectedCategory === "Svačiny" && !props.showFavourites
                                 ? "list-item-active"
                                 : "list-item"
                             }
-                            onClick={() => props.onSelectedCategory("Svačiny")}
-                        >
+                            onClick={() => {
+                                props.onSelectedCategory("Svačiny")
+                                props.onShowFavourites(false)
+                            }}>
                             Svačiny
                         </button>
                     </li>
@@ -66,12 +85,14 @@ function Header(props) {
                         <button 
                             type="button" 
                             className={
-                                props.selectedCategory === "Polévky"
+                                props.selectedCategory === "Polévky" && !props.showFavourites
                                 ? "list-item-active"
                                 : "list-item"
                             }
-                            onClick={() => props.onSelectedCategory("Polévky")}
-                        >
+                            onClick={() => {
+                                props.onSelectedCategory("Polévky")
+                                props.onShowFavourites(false)
+                            }}>
                             Polévky
                         </button>
                     </li>
@@ -79,12 +100,14 @@ function Header(props) {
                         <button 
                             type="button" 
                             className={
-                                props.selectedCategory === "Hlavní jídla"
+                                props.selectedCategory === "Hlavní jídla" && !props.showFavourites
                                 ? "list-item-active"
                                 :"list-item"
                             }
-                            onClick={() => props.onSelectedCategory("Hlavní jídla")}
-                        >
+                            onClick={() => {
+                                props.onSelectedCategory("Hlavní jídla")
+                                props.onShowFavourites(false)
+                            }}>
                             Hlavní jídla
                         </button>
                     </li>
@@ -92,12 +115,14 @@ function Header(props) {
                         <button 
                             type="button" 
                             className={
-                                props.selectedCategory === "Dezerty"
+                                props.selectedCategory === "Dezerty" && !props.showFavourites
                                 ? "list-item-active"
                                 : "list-item" 
                             }
-                            onClick={() => props.onSelectedCategory("Dezerty")}
-                        >
+                            onClick={() => {
+                                props.onSelectedCategory("Dezerty")
+                                props.onShowFavourites(false)
+                            }}>
                             Dezerty
                         </button>
                     </li>

@@ -95,6 +95,8 @@ function RecipeCategory(props) {
                     subcategory={props.selectedSubcategory}
                     recipes={props.recipes}
                     onSelectRecipe={props.onSelectRecipe}
+                    onFavouriteIds={props.onFavouriteIds}
+                    favouriteIds={props.favouriteIds}
                 />
             ) : (
                 props.recipes.map((recipe) => (
@@ -102,6 +104,8 @@ function RecipeCategory(props) {
                         key={recipe.id} 
                         {...recipe} 
                         onSelectRecipe={props.onSelectRecipe} 
+                        onFavouriteIds={props.onFavouriteIds}
+                        favouriteIds={props.favouriteIds}
                     />
                 ))
             )}
