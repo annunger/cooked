@@ -1,4 +1,6 @@
 import closeIcon from "../assets/close-icon.svg";
+import heartOutline from "../assets/heart-icon.svg";
+import heartFilled from "../assets/filled-heart-icon.svg";
 import { useRef, useEffect } from 'react'
 
 /**
@@ -22,6 +24,8 @@ function RecipeDetail(props) {
         }
     }, [])
 
+    const isFavourite = props.favouriteIds.includes(props.id)
+
     return (
         <dialog 
             ref={dialogRef} 
@@ -44,7 +48,32 @@ function RecipeDetail(props) {
                 <div className="recipe-detail-info">
                     
                     <h2 id="recipe-detail-title" className="recipe-detail-title">{props.title}</h2>
-                    <p className="recipe-detail-time">{props.time} min</p>
+                    <div className="time-favourite-container">
+                        <p className="recipe-detail-time">{props.time} min</p>
+
+                        <button
+                            type="button"
+                            className="detail-add-to-favourites"
+                            aria-label={isFavourite
+                                ? "Odebrat z oblíbených"
+                                : "Přidat do oblíbených"
+                            }
+                            onClick={() => props.onFavouriteIds(props.id)}
+                        >
+                            <img
+                                src={heartOutline}
+                                className="detail-add-to-favourites-icon add-heart-outline"
+                                hidden={isFavourite}
+                                alt=""
+                            />
+                            <img
+                                src={heartFilled}
+                                className="detail-add-to-favourites-icon add-heart-filled"
+                                hidden={!isFavourite}
+                                alt=""
+                            />
+                        </button>
+                    </div>
 
                     <button type="button" aria-label="Zavřít detail receptu" className="close-recipe-detail" onClick={props.onClose}>
                             <img src={closeIcon} className="close-icon"></img>

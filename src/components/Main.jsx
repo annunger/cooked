@@ -112,7 +112,14 @@ function Main(props) {
                         )}
                     </section> 
             )}
-                    {selectedRecipe && <RecipeDetail {...selectedRecipe} onClose={handleCloseRecipe} />}
+                    {selectedRecipe && 
+                        <RecipeDetail 
+                            {...selectedRecipe} 
+                            onClose={handleCloseRecipe} 
+                            favouriteIds={props.favouriteIds}
+                            onFavouriteIds={props.onFavouriteIds}
+                        />
+                    }
 
             
 
