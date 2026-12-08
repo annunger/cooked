@@ -1,9 +1,12 @@
-import './App.css'
+
 import Header from './components/Header.jsx'
 import Main from './components/Main.jsx'
 import Footer from './components/Footer.jsx'
 import { useState } from 'react'
 import { recipes } from './data/recipes.js'
+import './styles/index.css'
+import './styles/App.css'
+import './styles/responsive.css'
 import closeIcon from './assets/close-icon.svg'
 
 function App() {

@@ -49,20 +49,6 @@ function RecipeCategory(props) {
                             <button
                                 type="button"
                                 className={
-                                    props.selectedSubcategory === "Vepřové maso"
-                                    ? "subcategory-list-item-active"
-                                    : "subcategory-list-item"
-                                }
-                                onClick={() => props.onSelectedSubcategory("Vepřové maso")}
-                            >
-                                Vepřové maso
-                            </button>
-                        </li>
-
-                        <li>
-                            <button
-                                type="button"
-                                className={
                                     props.selectedSubcategory === "Ryby"
                                     ? "subcategory-list-item-active"
                                     : "subcategory-list-item"
@@ -70,6 +56,20 @@ function RecipeCategory(props) {
                                 onClick={() => props.onSelectedSubcategory("Ryby")}
                             >
                                 Ryby
+                            </button>
+                        </li>
+
+                        <li>
+                            <button
+                                type="button"
+                                className={
+                                    props.selectedSubcategory === "Vepřové maso"
+                                    ? "subcategory-list-item-active"
+                                    : "subcategory-list-item"
+                                }
+                                onClick={() => props.onSelectedSubcategory("Vepřové maso")}
+                            >
+                                Vepřové maso
                             </button>
                         </li>
 

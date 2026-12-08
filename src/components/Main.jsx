@@ -40,7 +40,6 @@ function Main(props) {
                                 alt=""
                             />
                             <h3 className="heading-favourite">Zatím nemáš žádné oblíbené recepty.</h3>
-                            <p className="text-favourite">Měj své osvědčené recepty vždy po ruce.</p>
                             <button className="all-recipes-button" type="button" onClick={() => {
                                 props.onSelectedCategory("Všechny recepty")
                                 props.onShowFavourites(false)
