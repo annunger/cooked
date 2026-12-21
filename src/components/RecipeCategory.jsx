@@ -99,6 +99,18 @@ function RecipeCategory(props) {
           onFavouriteIds={props.onFavouriteIds}
           favouriteIds={props.favouriteIds}
         />
+      ) : props.recipes.length === 0 &&
+        props.searchTerm !== '' &&
+        (props.category !== 'Oblíbené recepty' ||
+          props.favouriteIds.length !== 0) ? (
+        <div className="empty-search-term">
+          <h3 className="heading-empty-search-term">
+            Žádné odpovídající recepty.
+          </h3>
+          <p className="text-empty-search-term">
+            Zkus zadat jiný hledaný výraz.
+          </p>
+        </div>
       ) : (
         props.recipes.map((recipe) => (
           <RecipeCard

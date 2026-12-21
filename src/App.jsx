@@ -19,6 +19,8 @@ function App() {
 
   const [lastRemovedRecipe, setLastRemovedRecipe] = useState(null); // jaký recept je poslední odebraný z oblíbených
 
+  const [searchTerm, setSearchTerm] = useState(''); // pamatuji si, co napsal uživatel do vyhledávacího pole
+
   function handleSelectedCategory(category) {
     setSelectedCategory(category);
     setSelectedSubcategory(null);
@@ -58,6 +60,8 @@ function App() {
         selectedCategory={selectedCategory}
         onShowFavourites={setShowFavourites}
         showFavourites={showFavourites}
+        searchTerm={searchTerm}
+        onSearchTerm={setSearchTerm}
       />
       <Main
         onSelectedCategory={handleSelectedCategory}
@@ -68,6 +72,7 @@ function App() {
         showFavourites={showFavourites}
         favouriteIds={favouriteIds}
         onFavouriteIds={handleFavouriteIds}
+        searchTerm={searchTerm}
       />
       <Footer />
 

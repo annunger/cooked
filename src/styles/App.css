@@ -70,6 +70,22 @@ img.search-icon {
   border: 0;
 }
 
+div.empty-search-term {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+}
+
+h3.heading-empty-search-term {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
 nav.categories-container {
   padding: 0 4rem 0.75rem 4rem;
 }
@@ -144,6 +160,7 @@ div.empty-favourite {
   justify-content: center;
   align-items: center;
   margin-top: 3rem;
+  font-size: 0.9rem;
 }
 
 img.mitten-icon {

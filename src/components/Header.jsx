@@ -17,6 +17,8 @@ function Header(props) {
               type="search"
               id="search-input"
               placeholder="vyhledat recept"
+              value={props.searchTerm}
+              onChange={(event) => props.onSearchTerm(event.target.value)}
             />
           </div>
         </form>

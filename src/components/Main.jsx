@@ -15,18 +15,23 @@ function Main(props) {
     setSelectedRecipe(null);
   }
 
+  const filteredRecipes = recipes.filter((recipe) =>
+    recipe.title.toLowerCase().includes(props.searchTerm.toLowerCase()),
+  );
+
   return (
     <main className="main-container">
       {props.showFavourites && (
         <section id="popular-recipes-carousel" className="carousel">
           <RecipeCategory
             category="Oblíbené recepty"
-            recipes={recipes.filter((recipe) =>
+            recipes={filteredRecipes.filter((recipe) =>
               props.favouriteIds.includes(recipe.id),
             )}
             onSelectRecipe={handleSelectRecipe}
             onFavouriteIds={props.onFavouriteIds}
             favouriteIds={props.favouriteIds}
+            searchTerm={props.searchTerm}
           />
 
           {props.favouriteIds.length === 0 && (
@@ -35,6 +40,7 @@ function Main(props) {
               <h3 className="heading-favourite">
                 Zatím nemáš žádné oblíbené recepty.
               </h3>
+              <p>Oblíbené recepty si můžeš uložit kliknutím na srdíčko.</p>
               <button
                 className="all-recipes-button"
                 type="button"
@@ -55,7 +61,7 @@ function Main(props) {
           {props.selectedCategory === 'Všechny recepty' && (
             <RecipeCategory
               category="Všechny recepty"
-              recipes={recipes}
+              recipes={filteredRecipes}
               onSelectRecipe={handleSelectRecipe}
               onFavouriteIds={props.onFavouriteIds}
               favouriteIds={props.favouriteIds}
@@ -64,7 +70,7 @@ function Main(props) {
           {props.selectedCategory === 'Snídaně' && (
             <RecipeCategory
               category="Snídaně"
-              recipes={recipes.filter(
+              recipes={filteredRecipes.filter(
                 (recipe) => recipe.category === 'Snídaně',
               )}
               onSelectRecipe={handleSelectRecipe}
@@ -75,7 +81,7 @@ function Main(props) {
           {props.selectedCategory === 'Svačiny' && (
             <RecipeCategory
               category="Svačiny"
-              recipes={recipes.filter(
+              recipes={filteredRecipes.filter(
                 (recipe) => recipe.category === 'Svačiny',
               )}
               onSelectRecipe={handleSelectRecipe}
@@ -86,7 +92,7 @@ function Main(props) {
           {props.selectedCategory === 'Polévky' && (
             <RecipeCategory
               category="Polévky"
-              recipes={recipes.filter(
+              recipes={filteredRecipes.filter(
                 (recipe) => recipe.category === 'Polévky',
               )}
               onSelectRecipe={handleSelectRecipe}
@@ -97,7 +103,7 @@ function Main(props) {
           {props.selectedCategory === 'Hlavní jídla' && (
             <RecipeCategory
               category="Hlavní jídla"
-              recipes={recipes.filter(
+              recipes={filteredRecipes.filter(
                 (recipe) => recipe.category === 'Hlavní jídla',
               )}
               onSelectRecipe={handleSelectRecipe}
@@ -110,7 +116,7 @@ function Main(props) {
           {props.selectedCategory === 'Dezerty' && (
             <RecipeCategory
               category="Dezerty"
-              recipes={recipes.filter(
+              recipes={filteredRecipes.filter(
                 (recipe) => recipe.category === 'Dezerty',
               )}
               onSelectRecipe={handleSelectRecipe}
